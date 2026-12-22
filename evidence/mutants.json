@@ -1,6 +1,6 @@
 {
   "task": 10014,
-  "at": "2026-12-22T04:15:28Z",
+  "at": "2026-12-22T04:40:10Z",
   "mutants": 12,
   "caught": 13,
   "all_ok": true,
@@ -30,7 +30,7 @@
       ],
       "caught": true,
       "ok": true,
-      "seconds": 20.0
+      "seconds": 20.9
     },
     {
       "id": "m_no_crit",
@@ -53,7 +53,7 @@
       ],
       "caught": true,
       "ok": true,
-      "seconds": 23.1
+      "seconds": 25.2
     },
     {
       "id": "m_no_slow",
@@ -77,7 +77,7 @@
       ],
       "caught": true,
       "ok": true,
-      "seconds": 23.6
+      "seconds": 23.9
     },
     {
       "id": "m_policy_fixed",
@@ -100,7 +100,7 @@
       ],
       "caught": true,
       "ok": true,
-      "seconds": 23.2
+      "seconds": 23.3
     },
     {
       "id": "m_tide_static",
@@ -122,7 +122,7 @@
       ],
       "caught": true,
       "ok": true,
-      "seconds": 27.2
+      "seconds": 26.8
     },
     {
       "id": "m_submerged_fires",
@@ -145,7 +145,7 @@
       ],
       "caught": true,
       "ok": true,
-      "seconds": 25.3
+      "seconds": 25.5
     },
     {
       "id": "m_build_anywhere",
@@ -166,7 +166,7 @@
       ],
       "caught": true,
       "ok": true,
-      "seconds": 27.9
+      "seconds": 30.9
     },
     {
       "id": "m_early_call_gold",
@@ -191,7 +191,7 @@
       ],
       "caught": true,
       "ok": true,
-      "seconds": 23.1
+      "seconds": 25.8
     },
     {
       "id": "m_sell_refund",
@@ -212,7 +212,7 @@
       ],
       "caught": true,
       "ok": true,
-      "seconds": 26.9
+      "seconds": 32.2
     },
     {
       "id": "m_wave_bonus",
@@ -237,7 +237,7 @@
       ],
       "caught": true,
       "ok": true,
-      "seconds": 28.1
+      "seconds": 32.8
     },
     {
       "id": "m_boss_leak",
@@ -258,7 +258,7 @@
       ],
       "caught": true,
       "ok": true,
-      "seconds": 29.7
+      "seconds": 28.8
     },
     {
       "id": "m_hud_gold",
@@ -277,7 +277,7 @@
       "gate_failed": [],
       "caught": true,
       "ok": true,
-      "seconds": 30.7
+      "seconds": 30.2
     },
     {
       "id": "empty_submission",

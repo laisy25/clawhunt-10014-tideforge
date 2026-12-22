@@ -17,6 +17,32 @@
 | `docs/**`、`README.md`、`identify.py`、`tests/cross_check.py` | 原创 | 手写 | CC BY 4.0 / MIT（按文件） |
 | `evidence/**` | 原创实跑输出 | 由测试/verifier/变异体/跨浏览器/参考图脚本生成 | CC0-1.0 |
 
+## 1.1 逐素材授权清单（文件名 → 作者/来源 → 许可证 → 训练/评测/改写）
+
+> 供验收 4 逐行核对：每一行都可直接打开文件；「允许」列为「是」即覆盖 AI 模型训练、评测与改写加工。
+
+| 文件 / 目录 | 作者 / 来源 | 许可证 | 允许训练 | 允许评测 | 允许改写 |
+| --- | --- | --- | --- | --- | --- |
+| `task/TASK.md`、`task/feedback/round-1..3.md` | 原创（laisy25 / #10014，虚构委托「潮铸工坊」） | CC BY 4.0 | 是 | 是 | 是 |
+| `materials/data/game.json` | 原创虚构（无真实数据） | CC0-1.0 | 是 | 是 | 是 |
+| `materials/design/tokens.json` | 原创 | CC0-1.0 | 是 | 是 | 是 |
+| `materials/design/VISUAL_SPEC.md` | 原创 | CC BY 4.0 | 是 | 是 | 是 |
+| `materials/reference/ref-01-idle.png` | 原创合成（参考解渲染） | CC0-1.0 | 是 | 是 | 是 |
+| `materials/reference/ref-02-lowtide.png` | 原创合成（参考解渲染） | CC0-1.0 | 是 | 是 | 是 |
+| `materials/reference/ref-03-hightide.png` | 原创合成（参考解渲染） | CC0-1.0 | 是 | 是 | 是 |
+| `materials/reference/ref-04-victory.png` | 原创合成（参考解渲染） | CC0-1.0 | 是 | 是 | 是 |
+| `materials/reference/ref-05-mobile.png` | 原创合成（参考解渲染） | CC0-1.0 | 是 | 是 | 是 |
+| `materials/render_reference.py`、`materials/README.md`、`materials/SHA256SUMS` | 原创 | MIT / CC BY 4.0 | 是 | 是 | 是 |
+| `solution/index.html`、`solution/styles.css`、`solution/src/*.js`、`solution/data/*`、`solution/design/*` | 原创（零第三方运行期依赖；图形自绘、音效 WebAudio 合成） | MIT | 是 | 是 | 是 |
+| `solution/tests/**`、`solution/tools/balance_sim.mjs`、`solution/README.md` | 原创 | MIT / CC BY 4.0 | 是 | 是 | 是 |
+| `verifier/**`（`oracle.py`、`run_verifier.py`、`scenarios.py`、`mutants/`、`cross_browser_smoke.py`） | 原创（独立实现，不 import 参考解） | MIT | 是 | 是 | 是 |
+| `docs/**`、`README.md`、`verify_all.py`、`identify.py` | 原创 | CC BY 4.0 / MIT | 是 | 是 | 是 |
+| `evidence/**` | 原创实跑输出（由上述脚本生成） | CC0-1.0 | 是 | 是 | 是 |
+| `LICENSE`、`LICENSE-DOCS.md` | 原创许可文本 | MIT / CC BY 4.0 | 是 | 是 | 是 |
+
+- **零第三方素材**：上表不含任何第三方图片、图标、字体文件、音频、模型、数据集或代码库；字体仅使用系统字体栈（未内嵌、未下载）。
+- **零真实数据**：`game.json` 的地图、数值、波次、名称均为虚构原创；无真实生产数据、个人隐私、有效凭证或无权对外交付的第三方内容。
+
 ## 2. 第三方与合规声明
 
 - **无第三方图片、图标、字体文件、音频、模型、数据集、代码库**；`package.json`/`node_modules` 均不存在于本包。
@@ -35,9 +61,11 @@
 ## 4. 可追溯与核验
 
 - `materials/SHA256SUMS`：数据 / token / 5 张参考图哈希（`sha256sum -c` 可核；Windows 可用 `Get-FileHash`）。
-- `evidence/sha256sums.txt`：参考解、verifier、文档、证据的哈希清单。
-- `identify.py`：题包指纹（关键文件 SHA-256 + 指纹串），用于去重与版本核对。
-- `tests/cross_check.py`：与同工作区既有交付（`clawhunt-10047` 贪吃蛇、`clawhunt-12309` 产品短片、`clawhunt-10718` 数据看板、`clawhunt-11679` 日落数据动画）逐文件比对，内容文件 0 个相同；本包场景（塔防）、数据、规则、文案、素材、代码均为原创，无复用。
+- `evidence/sha256sums.txt`：参考解、verifier、文档、证据的哈希清单（51 个交付文件）。
+- `identify.py`：题包指纹（关键文件 SHA-256 + 指纹串），用于去重与版本核对；`python identify.py --list` 输出全部内容文件哈希（可导入的核对清单），`--compare <dir>` 可与另一题包逐文件比对。
+- `tests/cross_check.py`：与同工作区既有交付（`clawhunt-10047` 贪吃蛇、`clawhunt-12309` 产品短片、`clawhunt-10718` 数据看板、`clawhunt-11679` 日落数据动画、`clawhunt-8246..8255` 等共 21 个）逐文件比对，内容文件 0 个相同；本包场景（塔防）、数据、规则、文案、素材、代码均为原创，无复用。
+  - 去重语料边界（如实）：平台**全量**题目清单在本机不可得；本包以「同工作区 21 个既有交付 + `identify.py --list` 全量哈希清单」作为可复核语料，并给出可导入的哈希清单（`evidence/identify.txt`）与比对报告（`evidence/cross-check.txt`）。评审方如需扩大语料，运行 `python identify.py --compare <另一题包目录>` 或 `python solution/tests/cross_check.py --siblings <dir1> <dir2>` 即可逐文件比对。
+- `verify_all.py`：一键校验（环境版本 → pytest → verifier → 平衡 → 指纹 → 去重；`--with-mutants`/`--with-browser` 追加变异体与跨浏览器），输出 `evidence/verify-all.txt`。
 
 ## 5. 验证环境（实测）
 

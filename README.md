@@ -1,6 +1,7 @@
 # TIDEFORGE · 潮铸防线 —— 塔防类 Visual Coding 网页游戏（专家）· 出题交付包
 
 > **ClawHunt #10014** ｜ 客户代发「数据采集试点」B1 Visual Coding 造题单 ｜ 场景：塔防 ｜ 难度：专家
+> 客户侧子项编号 **#01087**（平台题号 **#10014**；仓库名沿用平台题号 `clawhunt-10014-tideforge`）
 > **一句话选题**：在 16×9 潮汐棋盘上实现「低潮礁道 / 高潮海道」双路径塔防——4 种可升级塔、6 类敌人（护甲/免疫减速/Boss）、6 波数据驱动波次、潮汐台淹没、目标策略、提前开波与确定性 tick 引擎，配 5 张参考图、是/否 rubric、独立 Python oracle、变异体与全部实跑证据。
 > **交付坐标**：https://github.com/laisy25/clawhunt-10014-tideforge（公开）
 
@@ -45,6 +46,10 @@ cd solution && node tools/balance_sim.mjs
 # ⑧ 指纹与去重
 python identify.py
 python solution/tests/cross_check.py --out evidence/cross-check.txt
+
+# ⑨ 一键校验（环境版本 → pytest → verifier → 平衡 → 指纹 → 去重；追加变异体/跨浏览器）
+python verify_all.py --with-browser --out evidence/verify-all.txt
+python verify_all.py --with-mutants --out evidence/verify-all-full.txt
 ```
 
 依赖：Python 3.11+、`pytest`、`playwright`（+ Chromium；跨浏览器另需 Firefox）、`pillow`、Node.js（仅 `balance_sim.mjs`）；本机实测版本见 `docs/SOURCES_AND_LICENSES.md` §5。参考成品本身零依赖。
@@ -72,6 +77,7 @@ python solution/tests/cross_check.py --out evidence/cross-check.txt
 | 跨浏览器冒烟 | `evidence/cross-browser.txt` | Chromium 与 Firefox 同场景 30 tick 快照一致、0 报错；WebKit 不纳入 |
 | 来源/哈希 | `materials/SHA256SUMS`、`evidence/sha256sums.txt` | 覆盖数据/token/参考图/源码/验收器/文档 |
 | 指纹/去重 | `evidence/identify.txt`、`evidence/cross-check.txt` | 指纹 64 hex；与 21 个既有交付 0 个相同内容文件 |
+| 一键校验 | `evidence/verify-all-full.txt` | 环境版本 + 9 步全流程结果（pytest → verifier → 平衡 → 指纹 → 去重 → 跨浏览器 → 变异体 13/13） |
 | 证据索引 | `evidence/INDEX.md` | 验收 1–5 → 检查项 → 命令 → 原始输出 |
 
 ## 5. 目录结构
@@ -81,6 +87,7 @@ clawhunt-10014/
 ├── README.md                  # 本文件
 ├── LICENSE / LICENSE-DOCS.md  # 代码 MIT；文档 CC BY 4.0；数据/图 CC0
 ├── identify.py                # 题包指纹与比对
+├── verify_all.py              # 一键校验（环境版本/测试/验收/平衡/指纹/去重/可选变异体与跨浏览器）
 ├── task/
 │   ├── TASK.md                # 解题者任务书（最终契约：规则/DOM/调试钩子/验收）
 │   └── feedback/round-1..3.md # 三轮原始委托/反馈（需求演进）

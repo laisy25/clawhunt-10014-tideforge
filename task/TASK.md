@@ -1,6 +1,6 @@
 # TIDEFORGE · 潮铸防线 — Visual Coding 题目任务书（解题者版）
 
-> **题号** #10014 ｜ **场景** 塔防 · Visual Coding 网页游戏 ｜ **难度** 专家
+> **题号** #10014（客户侧子项编号 #01087）｜ **场景** 塔防 · Visual Coding 网页游戏 ｜ **难度** 专家
 > **交付形态** 零构建、零外网的静态网页游戏（`index.html` + 原生 CSS/JS + 两份 JSON 数据）
 > **配套材料** `materials/`（参考图 / 数据 / token / 视觉规格）、`task/feedback/`（三轮原始委托与反馈）
 > **验收** `docs/RUBRIC.md` + `docs/BLOCKING_CRITERIA.md`；出题方验收器在 `verifier/`（正式发题时**不**随题面发放，仅 `task/` 与 `materials/` 给解题者）

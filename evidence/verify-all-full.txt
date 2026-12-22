@@ -1,0 +1,35 @@
+TIDEFORGE one-command verification (ClawHunt #10014)
+at        : 2026-12-22T04:33:24Z
+
+== environment ==
+  OS        : Windows-11-10.0.26300-SP0 (AMD64)
+  Python    : 3.14.0 (C:\Users\36315\AppData\Local\Programs\Python\Python314\python.exe)
+  pytest    : pytest 9.2.0
+  libs      : playwright installed | pillow 12.1.1
+  Node      : v24.14.0
+  chromium  : 151.0.7922.34
+  firefox   : 153.0
+
+[PASS] pytest (solution) (32.2s, rc=0)
+       ...............................................................          [100%]
+       63 passed in 30.67s
+[PASS] verifier (reference solution) (32.5s, rc=0)
+       PASS S1    6  来源授权 / 去重 / 题目完整性  — 来源/授权覆盖训练+评测+改写；MIT + CC BY 4.0；identify 指纹 64 hex；与既有交付内容文件 0 个相同
+       == score 100/100 · status=resolved · gates failed=none · failed=none
+[PASS] balance self-check (0.2s, rc=0)
+       IDLE        : {"status":"gameover","wave":3,"lives":0,"gold":320,"score":60,"kills":0,"leaked":20,"tick":548,"plan":"0/0"}
+       BALANCE OK: mixed plan wins (early-call and wait), low-only loses to high tide, idle loses.
+[PASS] identify fingerprint (0.3s, rc=0)
+       13b88b5597148397…  verifier/run_verifier.py
+       2c5907d8ad8c16d7…  verifier/scenarios.py
+[PASS] cross-package duplicate check (2.6s, rc=0)
+       Excluded: LICENSE*, .gitignore, pytest.ini, requirements.txt, package*.json, evidence/**, caches, files < 40 bytes.
+       Conclusion: 0 identical content files means this package shares no data/code/text/image content with the sibling deliveries.
+[PASS] cross-browser smoke (7.0s, rc=0)
+       notes: Chromium is the full acceptance browser (verifier/run_verifier.py); Firefox is a smoke check only;
+       WebKit is not run (not installed / unsupported on Windows in this environment); no real-device run.
+[PASS] mutation testing (327.2s, rc=0)
+       REJECTED empty_submission rc=2 (preflight: 找不到 index.html)
+       wrote evidence\mutants.json and evidence\mutants.txt
+
+RESULT: ALL PASS

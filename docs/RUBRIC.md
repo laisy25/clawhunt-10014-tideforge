@@ -72,3 +72,42 @@
 - **gate_failed**：7 条核心闸门（A1、A2、A3、B2、B5、B11、E1）任一失败，即使部分分高也不予验收。
 - **partial**：闸门通过但有一般项失败；按 `failed_checks` 与分数决定收/返工。
 - 参考解实测 **100/100 · resolved**；空提交 0 分；变异体逐个被指定检查捕获（见 `evidence/mutants.txt`）。
+
+## 6. 每条判据的机器落点（可执行）
+
+统一入口：`python verifier/run_verifier.py --submission solution --out result.json`；结果在 `result.json` 的 `checks[]`（按 `id` 查 `pass/detail`）与 `failed_checks`/`gate_failed`。下表给出每条 rubric 的 verifier 检查项、机器落点与对应 pytest 用例（`cd solution && python -m pytest -q`）。`--only <id>` 未提供；需要单查某项时直接读 `result.json` 中对应 `checks[id]`，或跑对应 pytest 用例（`python -m pytest tests/test_engine.py::test_xxx -q`）。
+
+| Rubric | verifier | result.json 落点 | pytest 用例 / 落点 |
+| --- | --- | --- | --- |
+| V1 | E1 | `checks[E1].detail`（背景/低潮礁道/低潮海道 RGB） | `test_visual.py::test_low_tide_path_palette`、`test_canvas_background_is_dark` |
+| V2 | E1+E3 | `checks[E1].detail`、`checks[E3].detail` | `test_visual.py::test_high_tide_path_palette`、`test_tide_plot_submerged_vs_socket` |
+| V3 | E2 | `checks[E2].detail`（四塔 hue/S/V） | `test_visual.py::test_tower_palette` |
+| V4 | E2 | `checks[E2].detail`（五敌 hue/S/V） | `test_visual.py::test_enemy_palette` |
+| V5 | E3 | `checks[E3].detail`（淹没/正常 V 对比） | `test_visual.py::test_submerged_tower_is_faded` |
+| V6 | E4 | `checks[E4].detail`（差分像素/环带计数） | `test_visual.py::test_selection_ring_is_drawn` |
+| V7 | D1 | `checks[D1].detail`（29 项可见/无溢出/几何） | `test_ui.py::test_desktop_layout_1280x720` |
+| V8 | D2 | `checks[D2].detail`（390×844/棋盘宽/点按建造） | `test_ui.py::test_mobile_layout_and_tap` |
+| V9 | D3 | `checks[D3].detail`（11 色 + 字体 + 布局变量） | `test_ui.py::test_tokens_applied` |
+| V10 | D4+E5 | `checks[D4].detail`、`checks[E5].detail` | `test_ui.py::test_text_contrast_wcag_aa`、`test_visual.py::test_reference_render_is_reproducible` |
+| F1 | A2 | `checks[A2].detail`（零外网/零报错/READY/初值） | `test_engine.py::test_boot_clean_idle` |
+| F2 | A3 | `checks[A3].detail`（36 testid/canvas/overlay） | `test_ui.py::test_required_testids_and_canvas` |
+| F3 | B2 | `checks[B2].detail`（22/30 格、淹没、清波切潮汐） | `test_engine.py::test_path_lengths_and_leak_timing`、`test_high_tide_submerges_tide_plots`、`test_wave_clear_bonus_and_tide_switch` |
+| F4 | B3 | `checks[B3].detail`（造价/升级/出售/拒绝） | `test_engine.py::test_build_costs_follow_data`、`test_upgrade_sell_and_refund`、`test_build_rejections` |
+| F5 | B4 | `checks[B4].detail`（四策略命中） | `test_engine.py::test_targeting_policies` |
+| F6 | B5 | `checks[B5].detail`（护甲/暴击/减速/免疫） | `test_engine.py::test_armor_floor_and_slow_application`、`test_bolt_crit_is_seeded`、`test_slow_movement_and_decay`、`test_slow_immune_enemies` |
+| F7 | B6 | `checks[B6].detail`（溅射/连锁数值） | `test_engine.py::test_mortar_splash_and_armor`、`test_arc_chain_falloff` |
+| F8 | B7 | `checks[B7].detail`（整备/提前开波/漏怪判负） | `test_engine.py::test_prep_countdown_starts_wave`、`test_early_call_scores_no_gold`、`test_boss_leak_ends_run` |
+| F9 | B9 | `checks[B9].detail`（best 写入/恢复） | `test_engine.py::test_best_score_persists`、`test_ui.py::test_best_score_shown_in_hud` |
+| F10 | C1 | `checks[C1].detail`（HUD 格式/遮罩四态） | `test_ui.py::test_hud_text_formats`、`test_overlay_states` |
+| F11 | C2 | `checks[C2].detail`（按钮/键盘/点击） | `test_ui.py::test_buttons_state_and_click`、`test_keyboard_shortcuts`、`test_canvas_click_build_select_upgrade_sell` |
+| F12 | C3 | `checks[C3].detail`（信息面板/策略禁用/满级） | `test_ui.py::test_tower_info_panel_states` |
+| F13 | C4 | `checks[C4].detail`（toast/音效持久化） | `test_ui.py::test_toast_events`、`test_sound_toggle_persists` |
+| Q1 | B1 | `checks[B1].detail`（换数据 333/9/2 波通关） | `test_engine.py::test_data_driven_with_overridden_game_json` |
+| Q2 | B8 | `checks[B8].detail`（200 tick 快照相等） | `test_engine.py::test_same_seed_same_actions_same_state` |
+| Q3 | B10 | `checks[B10].detail`（993/933 分通关） | `test_engine.py::test_full_playthrough_victory`、`test_waiting_for_prep_wins_without_early_bonus` |
+| Q4 | B11 | `checks[B11].detail`（18 场景/602 tick + 终局） | `verifier/oracle.py` + `verifier/scenarios.py`（独立实现，无 pytest 等价） |
+| Q5 | B12 | `checks[B12].detail`（空守/只守低潮） | `test_engine.py::test_idle_defence_loses` |
+| S1 | A1 | `checks[A1].detail`（51 项文件） | `test_package.py::test_four_parts_present`、`test_task_contract_sections` |
+| S2 | S1 | `checks[S1].detail`（授权/指纹/去重 0） | `test_package.py::test_sources_and_license_cover_training_eval_modify`、`test_identify_script`、`test_cross_check_no_duplicate_content` |
+
+> 一键复跑：`python verify_all.py --with-mutants --with-browser --out evidence/verify-all.txt`（环境版本 → pytest → verifier → 平衡 → 指纹 → 去重 → 跨浏览器 → 变异体）。

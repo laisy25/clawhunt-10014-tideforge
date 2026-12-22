@@ -1,5 +1,5 @@
 TIDEFORGE cross-package duplicate check (ClawHunt #10014)
-package: clawhunt-10014  content files: 46
+package: clawhunt-10014  content files: 47
 siblings checked: clawhunt-10047, clawhunt-10718, clawhunt-10964, clawhunt-11223, clawhunt-11345, clawhunt-11679, clawhunt-12309, clawhunt-12870, clawhunt-2630, clawhunt-2816, clawhunt-8246, clawhunt-8247, clawhunt-8248, clawhunt-8249, clawhunt-8250, clawhunt-8251, clawhunt-8252, clawhunt-8253, clawhunt-8254, clawhunt-8255, clawhunt-8439
 
 - clawhunt-10047: 41 content files; identical content hashes: 0
@@ -9,7 +9,7 @@ siblings checked: clawhunt-10047, clawhunt-10718, clawhunt-10964, clawhunt-11223
 - clawhunt-11345: 14 content files; identical content hashes: 0
 - clawhunt-11679: 27 content files; identical content hashes: 0
 - clawhunt-12309: 32 content files; identical content hashes: 0
-- clawhunt-12870: 40 content files; identical content hashes: 0
+- clawhunt-12870: 52 content files; identical content hashes: 0
 - clawhunt-2630: 13 content files; identical content hashes: 0
 - clawhunt-2816: 40 content files; identical content hashes: 0
 - clawhunt-8246: 106 content files; identical content hashes: 0

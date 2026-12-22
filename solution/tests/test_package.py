@@ -70,7 +70,9 @@ def test_feedback_rounds_are_client_voice():
 
 
 def test_rubric_decidable_and_complete():
-    rubric = (ROOT / "docs/RUBRIC.md").read_text(encoding="utf-8")
+    rubric_full = (ROOT / "docs/RUBRIC.md").read_text(encoding="utf-8")
+    # §1–§4 are the 30 rubric rows; §6 is the machine-landing table (same IDs, different columns)
+    rubric = rubric_full.split("## 5.")[0]
     rows = [l for l in rubric.splitlines() if re.match(r"^\|\s*(V|F|Q|S)\d+\s*\|", l)]
     assert len(rows) == 30, f"rubric 应有 30 条，实际 {len(rows)}"
     for prefix, n in (("V", 10), ("F", 13), ("Q", 5), ("S", 2)):
@@ -83,7 +85,12 @@ def test_rubric_decidable_and_complete():
         assert re.search(r"\d+", cells[2]), f"缺权重: {line[:60]}"
         assert cells[3] and cells[4], f"缺判定方法/反例: {line[:60]}"
     for word in ("是/否", "resolved", "gate_failed", "partial", "V 26", "F 44", "Q 20", "S 10", "A1", "B11", "E1"):
-        assert word in rubric, f"RUBRIC.md 缺: {word}"
+        assert word in rubric_full, f"RUBRIC.md 缺: {word}"
+    # §6 machine-landing table: every rubric ID appears with a verifier check + pytest/test landing
+    landing = rubric_full.split("## 6.")[1]
+    for rid in [f"V{i}" for i in range(1, 11)] + [f"F{i}" for i in range(1, 14)] + [f"Q{i}" for i in range(1, 6)] + ["S1", "S2"]:
+        assert f"| {rid} |" in landing, f"RUBRIC §6 缺机器落点: {rid}"
+    assert "result.json" in landing and "checks[" in landing and "pytest" in landing
     block = (ROOT / "docs/BLOCKING_CRITERIA.md").read_text(encoding="utf-8")
     for gate in ("A1", "A2", "A3", "B2", "B5", "B11", "E1"):
         assert gate in block, f"BLOCKING 缺闸门 {gate}"

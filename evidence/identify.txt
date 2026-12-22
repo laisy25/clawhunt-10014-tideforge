@@ -1,20 +1,20 @@
 TIDEFORGE package fingerprint (ClawHunt #10014)
 command : python identify.py --list
-at      : 2026-12-22T04:16:39Z
+at      : 2026-12-22T04:40:52Z
 -------------------------------------------------------------------------------
 package    : clawhunt-10014-tideforge
 title      : TIDEFORGE · 潮铸防线 — 塔防 Visual Coding 网页游戏（专家）
-fingerprint: 3feb8d2903453c27c9f0d42da5f9994e087ec5e337d21be0ee27da3abd0f5736
-files      : 48 content files hashed
+fingerprint: 4bb93416c30655b6bfef91d40c4a46f09b6e0ad9ba257f2c2867efaf481c311d
+files      : 49 content files hashed
 key hashes :
-  5b7e56c371711f6b…  task/TASK.md
+  fda9cb7ba8d64f7e…  task/TASK.md
   bf30f2844f74b48f…  materials/data/game.json
   8fc9b79cb58d5d8f…  materials/design/tokens.json
   8a675162fc572a9c…  materials/design/VISUAL_SPEC.md
   d7a2b9475f48dc4b…  materials/reference/ref-02-lowtide.png
   6c8c64ddce6bc031…  materials/reference/ref-03-hightide.png
-  e460d2993cacd742…  docs/RUBRIC.md
-  7ee3c9d08a201f58…  docs/SOURCES_AND_LICENSES.md
+  aa4023e9b74462a5…  docs/RUBRIC.md
+  9efd578392802089…  docs/SOURCES_AND_LICENSES.md
   209a7e0dc43a2d26…  solution/index.html
   5d73d456ab19d4e3…  solution/src/engine.js
   057a35959dc9a0c9…  solution/src/render.js
@@ -22,11 +22,11 @@ key hashes :
   addaa305620f0fbc…  verifier/oracle.py
   13b88b5597148397…  verifier/run_verifier.py
   2c5907d8ad8c16d7…  verifier/scenarios.py
-  cd116aa7fbd73740e7a38141a02313c108255c086e8521bcad261176e9b8dd8e  README.md
+  8273ca3659a08d3deb0a3388ff80ba54d4e943764d23dc2c0a25cbef07bc4ebe  README.md
   984059ca74781920805ca4ef92f7a2e15e027f1b1689740912da8f0d39b56b77  docs/BLOCKING_CRITERIA.md
   861119f76373adde37b10c33a8a33a6bf66fb3b1485b1c2d1acaed634263becd  docs/DESIGN_NOTES.md
-  e460d2993cacd742b9f559de6b17eb02b47eedfcfba8d06f09a8439b2e917b1a  docs/RUBRIC.md
-  7ee3c9d08a201f5842b054b5a6974f53f782524201732d90cc67688d656ddc52  docs/SOURCES_AND_LICENSES.md
+  aa4023e9b74462a5a5eee22d5a9cdd0baa00f13533e13cdf570cca84f8e6a263  docs/RUBRIC.md
+  9efd578392802089b9597e5b0ee30b6511876f7514703fed28d45a0e11369088  docs/SOURCES_AND_LICENSES.md
   8332de12c4d36f06ad8aef10b8d93d12e22fa539a4fd31183d7e06db169c4430  identify.py
   078cb4c9f84f960e34969adf17ce8aa80f043356a7daba9564e67c6ce7521096  materials/README.md
   bf30f2844f74b48f101748de086c7566d3847913099518bb1ea73278b29e95e4  materials/data/game.json
@@ -52,12 +52,12 @@ key hashes :
   aabcd9ce4bde4a20f28f9b6f3eb111ed80e7683a0d68c4903dedfbb4ad4dcfb4  solution/tests/conftest.py
   b5592239bd18888900d6dd2806daf492fdc45896019ccf88ff78c839a9b7b278  solution/tests/cross_check.py
   76408a107e00c0d7e186ca0cae14722dd37d338970c02e6e096cba96b96324fe  solution/tests/test_engine.py
-  b62c82c1745747d30cd57dea427124cc12647149e47d6b00233490234f941d9a  solution/tests/test_package.py
+  5e7f423b9657ba1990cf6708640a37782fb41fc5c7e8c143dc6a94c0d4866732  solution/tests/test_package.py
   96012d35452ea074a070ef016c5b229def4f81f696b063572ee20e74ba8e7f3d  solution/tests/test_ui.py
   a8f012528084a6deb2bb88e077ff8211d2d00c8644ea2b3b765a4c3f4ce4fd1e  solution/tests/test_visual.py
   94a870d16eb12e541479a232a3cd5e9bce04e1300912dd1a228df78a6d35f347  solution/tests/tide_helpers.py
   a805569d0522858e866901996319f75f644110bb5c8eaba1e836b6a691bd7a8e  solution/tools/balance_sim.mjs
-  5b7e56c371711f6bf7821e5af15c05ed5442fefc9c8eaab5f60034d0f6e888ac  task/TASK.md
+  fda9cb7ba8d64f7eaf6c8e4c156e9435c6ae5efa0d5123c54329dad875c05332  task/TASK.md
   6ac214207e91aba3281c6645df5965335a88d3b90362ff0a1f4c69ad93642f50  task/feedback/round-1.md
   3ea938dcec8f6e05b2ce9aec6e08cf54510a2bb5e0080253297ea6c8142f07be  task/feedback/round-2.md
   5572d90a68a946841ee368bd24721fd50ac0e5afdb7644b74b7d4af136dfd23a  task/feedback/round-3.md
@@ -70,3 +70,4 @@ key hashes :
   addaa305620f0fbce57b5fc7649afa7a9f59997315f1ee1bc8219bff9615bdf2  verifier/oracle.py
   13b88b5597148397e7b1336b543741a54d691fa739e5429931a9a8e067865480  verifier/run_verifier.py
   2c5907d8ad8c16d75cfd6e143ccc10888c091006a0f4145854142af6d4678199  verifier/scenarios.py
+  8249232178a4ca65f84538d73e0fd7c12054fb9f91e737641b610ab63917aaa9  verify_all.py

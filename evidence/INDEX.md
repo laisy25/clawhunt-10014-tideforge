@@ -7,13 +7,14 @@
 
 | 证据 | 文件 | 结果 |
 | --- | --- | --- |
-| 参考解自测 | `tests.txt` | **63 passed in 34.13s**（pytest + 无头 Chromium） |
+| 参考解自测 | `tests.txt` | **63 passed in 31.61s**（pytest + 无头 Chromium） |
 | 独立验收 | `verifier-reference.json` / `.txt` | **100/100 · resolved**；30/30；7 闸门全过；分组 V 26/26、F 44/44、Q 20/20、S 10/10 |
 | 变异测试 | `mutants.json` / `.txt` | 12/12 缺陷变体被指定检查捕获（`gate_failed`/`partial`）；空提交预检拒绝（rc=2）→ **13/13 caught** |
+| 一键校验 | `verify-all-full.txt` | 环境版本（Python 3.14.0 / pytest 9.2.0 / Playwright 1.62 / Chromium 151.0.7922.34 / Firefox 153.0 / Pillow 12.1.1 / Node 24.14.0）+ 9 步全 PASS（pytest 63 passed → verifier 100/100 → 平衡 → 指纹 → 去重 0 → 跨浏览器 MATCH → 变异体 13/13） |
 | 平衡自检 | `balance.txt` | 混合打法 victory（16 核心/64 击杀/3 漏怪/993 分/tick 876）；等待整备 933；只守礁道第 6 波失败（45 击杀/17 漏怪）；空守第 3 波失败（0 击杀/20 漏怪） |
 | 跨浏览器冒烟 | `cross-browser.txt` + `screenshots/{chromium,firefox}-1280x720.png` | Chromium 与 Firefox 同场景 30 tick 状态 **MATCH**，0 报错 |
 | 参考图重放 | `screenshots/ref-01..05.png`（= `materials/reference/`） | ref-02/ref-03 画布区域逐像素一致；HUD 抗锯齿抖动 0/10 像素（≤200，通道差 ≤4） |
-| 指纹 | `identify.txt` | fingerprint `3feb8d2903453c27c9f0d42da5f9994e087ec5e337d21be0ee27da3abd0f5736`；49 内容文件 |
+| 指纹 | `identify.txt` | fingerprint `41eb8793df979d717309bcb920a622f57923532a7618faa094a04431a4b3accf`；49 内容文件 |
 | 去重 | `cross-check.txt` | 与 21 个既有交付（#10047/#12309/#10718/#11679/#8246–#8255 等）逐文件比对：**0 个相同内容文件** |
 | 哈希 | `sha256sums.txt`、`../materials/SHA256SUMS` | 51 个交付文件哈希；数据/token/5 参考图哈希 |
 
@@ -29,7 +30,8 @@
 - 启动：`cd solution && python -m http.server 8000` → `http://127.0.0.1:8000/index.html`；零构建、零外网、零第三方运行时。
 - 逐条对应：`task/TASK.md` §4 的 R1-01..R3-08 ↔ 63 条自测 ↔ 30 项 verifier（`docs/RUBRIC.md` 的「验收原文→判据」对照）。
 - 实跑输出：
-  - `evidence/tests.txt`：`63 passed in 34.13s`（引擎规则 28 + UI/交互 15 + 视觉 10 + 包/契约 10）。
+  - `evidence/tests.txt`：`63 passed in 31.61s`（引擎规则 28 + UI/交互 15 + 视觉 10 + 包/契约 10）。
+  - `evidence/verify-all-full.txt`：一键校验 9 步全 PASS（环境版本 → pytest → verifier → 平衡 → 指纹 → 去重 → 跨浏览器 → 变异体 13/13）。
   - `evidence/verifier-reference.json`：`score 100/100 · status=resolved`，`A2` 零外网零报错 READY；`B2` 高低潮 22/30 格漏怪 tick 精确；`B10` 参考打法 victory/lives=16/kills=64/leaked=3/score=993/tick=876；`B11` 18 场景/602 tick + 参考打法终局与独立 oracle 全字段一致；`B1` 换数据（333 金/9 核心/2 波/弩炮 45/爬虫 30 血/清波 7）通关 score=233/gold=81/lives=9；`D1/D2` 1280×720 与 390×844 无溢出；`E1–E5` 画布取色与参考图重放。
   - `evidence/mutants.txt`：12 个定点缺陷（护甲、暴击、减速、目标策略、潮汐切换、淹没停火、潮汐台禁建、提前开波奖励、出售返还、清波金币、潮王漏怪、HUD 刷新）全部被指定检查捕获；空提交预检拒绝。
   - `evidence/cross-browser.txt`：Chromium/Firefox 状态一致。
@@ -61,6 +63,7 @@
 
 ```bash
 cd clawhunt-10014/solution && python -m pytest -q                      # 63 passed
+python verify_all.py --with-mutants --with-browser --out evidence/verify-all-full.txt  # 9 步全 PASS
 python verifier/run_verifier.py --submission solution --out result.json # 100/100 · resolved
 python verifier/mutants/apply_mutants.py                                # 12/12 + empty rejected
 python verifier/cross_browser_smoke.py                                  # Chromium+Firefox MATCH
