@@ -1,6 +1,6 @@
 TIDEFORGE independent verifier — reference solution (ClawHunt #10014)
 
-at      : 2026-12-22T04:16:09Z
+at      : 2026-12-22T04:45:46Z
 command : python verifier/run_verifier.py --submission solution --out evidence/verifier-reference.json
 result  : score 100/100 · status=resolved · gate_failed=none · failed=none
 
@@ -39,5 +39,5 @@ checks:
   PASS E2    3 塔与敌人配色 — 塔心 4 色 + 敌人 5 色 hue/S/V 全部命中阈值
   PASS E3    2 淹没塔变暗 — 轰炉 1.0→0.68；链雷 1.0→0.79（V 明显下降）
   PASS E4    2 选中射程环 — 选中弩炮后差分 60566 像素；r=150 射程环带 4273 像素、塔心 26px 内 1574 像素
-  PASS E5    3 参考图可复现 — ref-02/ref-03 画布区域逐像素一致；HUD 抖动 10/10 像素（≤200，通道差 ≤4）
+  PASS E5    3 参考图可复现 — ref-02/ref-03 画布区域逐像素一致；HUD 抖动 0/0 像素（≤200，通道差 ≤4）
   PASS S1    6 来源授权 / 去重 / 题目完整性 — 来源/授权覆盖训练+评测+改写；MIT + CC BY 4.0；identify 指纹 64 hex；与既有交付内容文件 0 个相同

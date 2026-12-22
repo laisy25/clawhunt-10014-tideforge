@@ -16,7 +16,7 @@
 | ③ 参考成品（可运行完整代码 + 构建说明） | `solution/`：`index.html`、`styles.css`、`src/{engine,render,sound,main}.js`、`data/`、`design/`、`tests/`（63 条）、`tools/balance_sim.mjs`、`README.md` | 零构建、零外网、零第三方运行时；`python -m http.server` 即玩；63 条 Playwright/pytest 全绿；`?test=1` 手动步进 + `window.__TIDEFORGE__` 钩子 |
 | ④ 验收 rubric（视觉/功能/定量，是/否） | `docs/RUBRIC.md`（30 条、V26/F44/Q20/S10）、`docs/BLOCKING_CRITERIA.md`（7 条闸门）、`verifier/`（30 项自动检查 + 独立 oracle + 12 变异体） | 全部是/否；每条给出权重、verifier 检查项、判定方法、反例 |
 
-**评审侧/解题侧区分**：正式发题时向解题者提供 `task/` + `materials/`（`TASK.md` 自洽，不依赖 verifier 源码）；`solution/`、`verifier/`、`evidence/` 留在出题/复核侧。
+**评审侧/解题侧区分**：正式发题时向解题者提供 `task/` + `materials/`（`TASK.md` 自洽，不依赖 verifier 源码）；`solution/`、`verifier/`、`evidence/` 留在出题/复核侧。需求逐条追踪见 `docs/TRACEABILITY.md`（R1-01..R3-08 共 25 条 → rubric → verifier → pytest）。
 
 ## 2. 快速开始
 
@@ -106,8 +106,9 @@ clawhunt-10014/
 │   ├── run_verifier.py / oracle.py / scenarios.py / README.md
 │   ├── data/ / custom_data/ / mutants/apply_mutants.py / cross_browser_smoke.py
 ├── docs/
-│   ├── RUBRIC.md              # 30 条是/否 rubric
+│   ├── RUBRIC.md              # 30 条是/否 rubric + 30 行机器落点表
 │   ├── BLOCKING_CRITERIA.md   # 7 条核心闸门 + 验收流程
+│   ├── TRACEABILITY.md        # 25 条需求 R1-01..R3-08 → rubric → verifier → pytest 全量矩阵
 │   ├── SOURCES_AND_LICENSES.md
 │   └── DESIGN_NOTES.md        # 难度来源/独立性/反作弊/边界
 └── evidence/                  # 全部原始运行输出 + INDEX + 截图 + 哈希

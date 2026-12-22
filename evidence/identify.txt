@@ -1,11 +1,11 @@
 TIDEFORGE package fingerprint (ClawHunt #10014)
 command : python identify.py --list
-at      : 2026-12-22T04:40:52Z
+at      : 2026-12-22T04:46:17Z
 -------------------------------------------------------------------------------
 package    : clawhunt-10014-tideforge
 title      : TIDEFORGE · 潮铸防线 — 塔防 Visual Coding 网页游戏（专家）
-fingerprint: 4bb93416c30655b6bfef91d40c4a46f09b6e0ad9ba257f2c2867efaf481c311d
-files      : 49 content files hashed
+fingerprint: 69160d185b2900f141ad7ab217b2e506e5189756627b5a6cb3126519cb210273
+files      : 50 content files hashed
 key hashes :
   fda9cb7ba8d64f7e…  task/TASK.md
   bf30f2844f74b48f…  materials/data/game.json
@@ -13,8 +13,8 @@ key hashes :
   8a675162fc572a9c…  materials/design/VISUAL_SPEC.md
   d7a2b9475f48dc4b…  materials/reference/ref-02-lowtide.png
   6c8c64ddce6bc031…  materials/reference/ref-03-hightide.png
-  aa4023e9b74462a5…  docs/RUBRIC.md
-  9efd578392802089…  docs/SOURCES_AND_LICENSES.md
+  cdb2a141dd4e19e3…  docs/RUBRIC.md
+  5322d7f81080224a…  docs/SOURCES_AND_LICENSES.md
   209a7e0dc43a2d26…  solution/index.html
   5d73d456ab19d4e3…  solution/src/engine.js
   057a35959dc9a0c9…  solution/src/render.js
@@ -22,11 +22,12 @@ key hashes :
   addaa305620f0fbc…  verifier/oracle.py
   13b88b5597148397…  verifier/run_verifier.py
   2c5907d8ad8c16d7…  verifier/scenarios.py
-  8273ca3659a08d3deb0a3388ff80ba54d4e943764d23dc2c0a25cbef07bc4ebe  README.md
+  e111a6959eab67b224188175d3f9fdb56266199de8f1ea4b7c12f64f0e2d667c  README.md
   984059ca74781920805ca4ef92f7a2e15e027f1b1689740912da8f0d39b56b77  docs/BLOCKING_CRITERIA.md
   861119f76373adde37b10c33a8a33a6bf66fb3b1485b1c2d1acaed634263becd  docs/DESIGN_NOTES.md
-  aa4023e9b74462a5a5eee22d5a9cdd0baa00f13533e13cdf570cca84f8e6a263  docs/RUBRIC.md
-  9efd578392802089b9597e5b0ee30b6511876f7514703fed28d45a0e11369088  docs/SOURCES_AND_LICENSES.md
+  cdb2a141dd4e19e361ad2b9bf1bb396e2d441f322eda50722f9d509a74dec1f0  docs/RUBRIC.md
+  5322d7f81080224abffa3800a1c4014d8c5b85fbc59f6ceb0dd47a0f6c43447f  docs/SOURCES_AND_LICENSES.md
+  a311cf1e85dac830d567ccd2c711ac53070c801668a243593c624c6ef480fc40  docs/TRACEABILITY.md
   8332de12c4d36f06ad8aef10b8d93d12e22fa539a4fd31183d7e06db169c4430  identify.py
   078cb4c9f84f960e34969adf17ce8aa80f043356a7daba9564e67c6ce7521096  materials/README.md
   bf30f2844f74b48f101748de086c7566d3847913099518bb1ea73278b29e95e4  materials/data/game.json

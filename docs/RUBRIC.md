@@ -6,13 +6,13 @@
 
 ## 0. 与平台 5 条验收标准的对应
 
-| 平台验收原文 | 对应判据 |
-| --- | --- |
-| 1 四部分齐全，放一个目录/仓库 | A1、S1 |
-| 2 干净环境启动运行、与需求逐条对应、可交付水准 | A2、B2–B12、C1–C4、D1–D5、E1–E5 |
-| 3 rubric 对视觉/功能/定量有是/否判据 | 本文件 30 条 + `BLOCKING_CRITERIA.md`；verifier 逐条 `pass/fail` |
-| 4 素材来源与授权（训练/评测/改写） | S1 |
-| 5 指定场景题型、不与其他单重复 | A1、S1 |
+| 平台验收原文 | 对应判据 | 交付物 | 复跑命令 | 证据落点 |
+| --- | --- | --- | --- | --- |
+| 1 四部分齐全，放一个目录/仓库 | A1、S1 | `task/TASK.md`、`task/feedback/round-1..3.md`、`materials/`、`solution/`、`docs/RUBRIC.md`、`docs/TRACEABILITY.md` | `python verifier/run_verifier.py --submission solution --out result.json`；`python solution/tests/cross_check.py` | `result.json` 的 `checks[A1]`/`checks[S1]`；`evidence/verifier-reference.txt`；`evidence/cross-check.txt` |
+| 2 干净环境启动运行、与需求逐条对应、可交付水准 | A2、B2–B12、C1–C4、D1–D5、E1–E5 | `solution/`（零构建）；`docs/TRACEABILITY.md`（25 条需求全量矩阵） | `cd solution && python -m pytest -q`；`python verifier/run_verifier.py --submission solution --out result.json`；`python verify_all.py --with-mutants --with-browser` | `evidence/tests.txt`（63 passed）；`evidence/verifier-reference.json`（100/100 resolved）；`evidence/verify-all-full.txt`；`evidence/balance.txt`；`evidence/mutants.txt`；`evidence/cross-browser.txt` |
+| 3 rubric 对视觉/功能/定量有是/否判据 | 本文件 30 条 + `BLOCKING_CRITERIA.md` + `verifier/` | `docs/RUBRIC.md`（V10/F13/Q5/S2）、`docs/BLOCKING_CRITERIA.md`（7 闸门）、`docs/TRACEABILITY.md` | `python verifier/run_verifier.py --submission solution --out result.json`；`python -m pytest tests/test_visual.py tests/test_package.py -q` | `result.json` 的 `checks[]`（30 项 `pass/detail`）；`evidence/verifier-reference.txt`；`evidence/INDEX.md` §3 |
+| 4 素材来源与授权（训练/评测/改写） | S1、A1 | `docs/SOURCES_AND_LICENSES.md`（§1.1 逐素材授权清单）、`LICENSE`、`LICENSE-DOCS.md`、`materials/SHA256SUMS`、`identify.py` | `python identify.py --list`；`python solution/tests/cross_check.py`；`sha256sum -c materials/SHA256SUMS` | `evidence/identify.txt`（指纹 + 49 文件哈希）；`evidence/cross-check.txt`（21 个交付、0 相同）；`materials/SHA256SUMS`；`evidence/sha256sums.txt`（52 文件） |
+| 5 指定场景题型、不与其他单重复 | A1、S1 | `task/TASK.md`、`materials/data/game.json`、`docs/DESIGN_NOTES.md`、`docs/TRACEABILITY.md`、`solution/tests/cross_check.py` | `python solution/tests/cross_check.py --out evidence/cross-check.txt`；`python identify.py --compare <另一题包>` | `evidence/cross-check.txt`（21 个既有交付 0 相同内容文件）；`evidence/identify.txt`；`docs/DESIGN_NOTES.md` §2 |
 
 ## 1. 视觉 V（26 分，10 条）
 

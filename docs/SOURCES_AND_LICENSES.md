@@ -61,10 +61,14 @@
 ## 4. 可追溯与核验
 
 - `materials/SHA256SUMS`：数据 / token / 5 张参考图哈希（`sha256sum -c` 可核；Windows 可用 `Get-FileHash`）。
-- `evidence/sha256sums.txt`：参考解、verifier、文档、证据的哈希清单（51 个交付文件）。
+- `evidence/sha256sums.txt`：参考解、verifier、文档、证据的哈希清单（52 个交付文件）。
 - `identify.py`：题包指纹（关键文件 SHA-256 + 指纹串），用于去重与版本核对；`python identify.py --list` 输出全部内容文件哈希（可导入的核对清单），`--compare <dir>` 可与另一题包逐文件比对。
 - `tests/cross_check.py`：与同工作区既有交付（`clawhunt-10047` 贪吃蛇、`clawhunt-12309` 产品短片、`clawhunt-10718` 数据看板、`clawhunt-11679` 日落数据动画、`clawhunt-8246..8255` 等共 21 个）逐文件比对，内容文件 0 个相同；本包场景（塔防）、数据、规则、文案、素材、代码均为原创，无复用。
   - 去重语料边界（如实）：平台**全量**题目清单在本机不可得；本包以「同工作区 21 个既有交付 + `identify.py --list` 全量哈希清单」作为可复核语料，并给出可导入的哈希清单（`evidence/identify.txt`）与比对报告（`evidence/cross-check.txt`）。评审方如需扩大语料，运行 `python identify.py --compare <另一题包目录>` 或 `python solution/tests/cross_check.py --siblings <dir1> <dir2>` 即可逐文件比对。
+  - 21 个比对样本（`evidence/cross-check.txt` 逐行列出文件数与相同数）：`clawhunt-10047`、`clawhunt-10718`、`clawhunt-10964`、`clawhunt-11223`、`clawhunt-11345`、`clawhunt-11679`、`clawhunt-12309`、`clawhunt-12870`、`clawhunt-2630`、`clawhunt-2816`、`clawhunt-8246`、`clawhunt-8247`、`clawhunt-8248`、`clawhunt-8249`、`clawhunt-8250`、`clawhunt-8251`、`clawhunt-8252`、`clawhunt-8253`、`clawhunt-8254`、`clawhunt-8255`、`clawhunt-8439`。
+  - 比对命令与输出：`python solution/tests/cross_check.py --out evidence/cross-check.txt`（退出码 0；末尾 `identical content files: 0`）；`python identify.py --compare ../clawhunt-10047`（输出 `same path+hash` 与 `identical hashes anywhere`）。
+  - 平台可见题面/关键词清单（供人工检索核对）：`TIDEFORGE`、`潮铸防线`、`塔防`、`潮汐`、`双路径`、`礁道`、`海道`、`潮汐台`、`链雷`、`轰炉`、`霜塔`、`弩炮`、`潮王`、`蚀潮`、`tidePlots`、`earlyCallScore`、`__TIDEFORGE__`。若平台侧检索到同题面/同关键词/同指纹的重复交付，按 `README.md` §7 修改边界处理（0.1 人日/轮差异化改写，或按新单评估）。
+  - 范围外声明：本包不声称对平台**全量**题库的唯一性（语料不可得）；可复核的唯一性主张限定为「同工作区 21 个既有交付 + 本包 `identify.py` 指纹/哈希清单」；交接核验方式为评审方按上述命令扩展语料复跑，若发现重复以比对输出为准。
 - `verify_all.py`：一键校验（环境版本 → pytest → verifier → 平衡 → 指纹 → 去重；`--with-mutants`/`--with-browser` 追加变异体与跨浏览器），输出 `evidence/verify-all.txt`。
 
 ## 5. 验证环境（实测）
