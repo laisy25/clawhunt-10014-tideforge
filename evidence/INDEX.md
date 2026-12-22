@@ -14,7 +14,7 @@
 | 平衡自检 | `balance.txt` | 混合打法 victory（16 核心/64 击杀/3 漏怪/993 分/tick 876）；等待整备 933；只守礁道第 6 波失败（45 击杀/17 漏怪）；空守第 3 波失败（0 击杀/20 漏怪） |
 | 跨浏览器冒烟 | `cross-browser.txt` + `screenshots/{chromium,firefox}-1280x720.png` | Chromium 与 Firefox 同场景 30 tick 状态 **MATCH**，0 报错 |
 | 参考图重放 | `screenshots/ref-01..05.png`（= `materials/reference/`） | ref-02/ref-03 画布区域逐像素一致；HUD 抗锯齿抖动 0/10 像素（≤200，通道差 ≤4） |
-| 指纹 | `identify.txt` | fingerprint `41eb8793df979d717309bcb920a622f57923532a7618faa094a04431a4b3accf`；49 内容文件 |
+| 指纹 | `identify.txt` | fingerprint `4bb93416c30655b6bfef91d40c4a46f09b6e0ad9ba257f2c2867efaf481c311d`；49 内容文件 |
 | 去重 | `cross-check.txt` | 与 21 个既有交付（#10047/#12309/#10718/#11679/#8246–#8255 等）逐文件比对：**0 个相同内容文件** |
 | 哈希 | `sha256sums.txt`、`../materials/SHA256SUMS` | 51 个交付文件哈希；数据/token/5 参考图哈希 |
 
