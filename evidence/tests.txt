@@ -1,0 +1,9 @@
+TIDEFORGE reference solution — pytest evidence (ClawHunt #10014)
+command : cd solution && python -m pytest -q
+at      : 2026-12-22T04:14:50Z
+env     : Python 3.14.0 / pytest 9.2.0 / Playwright 1.62 (Chromium 1234, headless) / Pillow 12
+scope   : 63 tests — engine rules, UI/interaction, visual palette, package/rubric/sources/data integrity
+note    : tests run headless Chromium against the static reference build; no network; UTF-8/LF.
+-------------------------------------------------------------------------------
+...............................................................          [100%]
+63 passed in 34.13s

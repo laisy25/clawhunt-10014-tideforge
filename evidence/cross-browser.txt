@@ -1,0 +1,9 @@
+TIDEFORGE cross-browser smoke (ClawHunt #10014)
+
+- chromium: boot OK, errors=0, tick=30, status=running, wave=3, gold=300, lives=20, score=0, kills=0, enemies=3, towers=3
+- firefox: boot OK, errors=0, tick=30, status=running, wave=3, gold=300, lives=20, score=0, kills=0, enemies=3, towers=3
+
+state parity (chromium vs firefox): MATCH
+
+notes: Chromium is the full acceptance browser (verifier/run_verifier.py); Firefox is a smoke check only;
+       WebKit is not run (not installed / unsupported on Windows in this environment); no real-device run.

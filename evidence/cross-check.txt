@@ -1,0 +1,31 @@
+TIDEFORGE cross-package duplicate check (ClawHunt #10014)
+package: clawhunt-10014  content files: 46
+siblings checked: clawhunt-10047, clawhunt-10718, clawhunt-10964, clawhunt-11223, clawhunt-11345, clawhunt-11679, clawhunt-12309, clawhunt-12870, clawhunt-2630, clawhunt-2816, clawhunt-8246, clawhunt-8247, clawhunt-8248, clawhunt-8249, clawhunt-8250, clawhunt-8251, clawhunt-8252, clawhunt-8253, clawhunt-8254, clawhunt-8255, clawhunt-8439
+
+- clawhunt-10047: 41 content files; identical content hashes: 0
+- clawhunt-10718: 17 content files; identical content hashes: 0
+- clawhunt-10964: 18 content files; identical content hashes: 0
+- clawhunt-11223: 14 content files; identical content hashes: 0
+- clawhunt-11345: 14 content files; identical content hashes: 0
+- clawhunt-11679: 27 content files; identical content hashes: 0
+- clawhunt-12309: 32 content files; identical content hashes: 0
+- clawhunt-12870: 40 content files; identical content hashes: 0
+- clawhunt-2630: 13 content files; identical content hashes: 0
+- clawhunt-2816: 40 content files; identical content hashes: 0
+- clawhunt-8246: 106 content files; identical content hashes: 0
+- clawhunt-8247: 67 content files; identical content hashes: 0
+- clawhunt-8248: 96 content files; identical content hashes: 0
+- clawhunt-8249: 108 content files; identical content hashes: 0
+- clawhunt-8250: 79 content files; identical content hashes: 0
+- clawhunt-8251: 99 content files; identical content hashes: 0
+- clawhunt-8252: 468 content files; identical content hashes: 0
+- clawhunt-8253: 100 content files; identical content hashes: 0
+- clawhunt-8254: 167 content files; identical content hashes: 0
+- clawhunt-8255: 213 content files; identical content hashes: 0
+- clawhunt-8439: 79 content files; identical content hashes: 0
+
+identical content files: 0
+
+Compared extensions: .css, .html, .ini, .js, .json, .md, .mjs, .png, .py, .svg, .txt, .yaml, .yml
+Excluded: LICENSE*, .gitignore, pytest.ini, requirements.txt, package*.json, evidence/**, caches, files < 40 bytes.
+Conclusion: 0 identical content files means this package shares no data/code/text/image content with the sibling deliveries.

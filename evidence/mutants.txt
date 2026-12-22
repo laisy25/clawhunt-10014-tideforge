@@ -1,0 +1,17 @@
+TIDEFORGE mutation testing (ClawHunt #10014)
+
+- m_armor            CAUGHT  status=gate_failed score=71/100 failed=['B2', 'B5', 'B6', 'B10', 'B11', 'B12', 'E5'] expect=['B5'] — 护甲不生效（raw 直接扣血）
+- m_no_crit          CAUGHT  status=gate_failed score=82/100 failed=['B5', 'B10', 'B11', 'B12'] expect=['B5'] — 弩炮永不暴击
+- m_no_slow          CAUGHT  status=gate_failed score=82/100 failed=['B5', 'B10', 'B11', 'B12'] expect=['B5', 'B11'] — 霜塔不再施加减速（slowPct 恒 0，位移与快照均偏离）
+- m_policy_fixed     CAUGHT  status=gate_failed score=80/100 failed=['B4', 'B6', 'B10', 'B11', 'E5'] expect=['B4'] — 目标策略退化为 always-first
+- m_tide_static      CAUGHT  status=gate_failed score=88/100 failed=['B2', 'B11'] expect=['B2', 'B11'] — 清波后不切下一波潮汐
+- m_submerged_fires  CAUGHT  status=gate_failed score=85/100 failed=['B2', 'B11', 'E5'] expect=['B2', 'B11'] — 淹没塔仍开火（冷却也继续衰减）
+- m_build_anywhere   CAUGHT  status=gate_failed score=88/100 failed=['B2', 'B11'] expect=['B2'] — 高潮时仍可在潮汐台建造
+- m_early_call_gold  CAUGHT  status=gate_failed score=76/100 failed=['B1', 'B7', 'B10', 'B11', 'B12', 'C2'] expect=['B7', 'B11'] — 提前开波奖励发成金币而不是分数
+- m_sell_refund      CAUGHT  status=gate_failed score=86/100 failed=['B3', 'B11', 'C2'] expect=['B3'] — 出售只返还 50%（应为 70%）
+- m_wave_bonus       CAUGHT  status=gate_failed score=78/100 failed=['B1', 'B2', 'B10', 'B11', 'B12'] expect=['B2', 'B11'] — 清波不加金币
+- m_boss_leak        CAUGHT  status=gate_failed score=89/100 failed=['B7', 'B11'] expect=['B7', 'B11'] — 潮王漏怪只扣 1 核心（应为 20，直接输）
+- m_hud_gold         CAUGHT  status=partial score=90/100 failed=['B1', 'C1', 'E5'] expect=['C1'] — HUD 金币写死 260、不随状态刷新
+- empty_submission: REJECTED (preflight) rc=2
+
+summary: 13/13 caught; all_ok=True

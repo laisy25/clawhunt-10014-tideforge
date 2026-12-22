@@ -1,0 +1,43 @@
+TIDEFORGE independent verifier — reference solution (ClawHunt #10014)
+
+at      : 2026-12-22T04:16:09Z
+command : python verifier/run_verifier.py --submission solution --out evidence/verifier-reference.json
+result  : score 100/100 · status=resolved · gate_failed=none · failed=none
+
+groups:
+  V: 26/26 (10/10 checks)
+  F: 44/44 (13/13 checks)
+  Q: 20/20 (5/5 checks)
+  S: 10/10 (2/2 checks)
+
+checks:
+  PASS A1    4 交付文件与四部分齐全 — 37 个四部分文件齐全（task/feedback 3 轮、materials 5 图+数据+token、solution、docs、verifier）
+  PASS A2    4 干净启动：零外网 / 零报错 / READY — 零外网零报错；READY；idle/gold=260/lives=20/wave=1/6；资源 8 个均同源
+  PASS A3    3 testid 与 DOM 契约 — 36 个 testid 齐全；board=CANVAS 960×540；overlay/toast 行为正确
+  PASS B1    4 数据驱动与换数据重跑 — 换 custom_data：gold=333/lives=9/2 波/弩炮 $45/爬虫 30 血 → 通关 score=233 gold=81 lives=9
+  PASS B2    5 潮汐双路径与潮汐台淹没规则 — 高 22 格/低 30 格漏怪 tick 精确；高潮潮汐台禁建+停火+冷却冻结；清波切高潮+40 tick 整备
+  PASS B3    4 建造 / 升级 / 出售 / 策略经济 — 四塔造价/升级/满级/出售 70% 返还/非法与暂停拒绝均符合数据
+  PASS B4    3 目标策略四态 — first/last/strongest/weakest 四态选目标正确（含并列取小 id）；霜塔拒绝策略
+  PASS B5    5 伤害 / 护甲 / 暴击 / 减速 / 免疫 — 护甲下限/暴击(100 seed 20 次, 可复现)/减速 40% 位移 9 与刷新/水母潮王免疫 全部正确
+  PASS B6    3 溅射与连锁规则 — 轰炉 70px 溅射（目标/近邻/圈外）；链雷 3 跳 30/18/11、wisp 扣甲 2、第 4 个未命中
+  PASS B7    4 波次 / 整备 / 提前开波 / 清波 / 胜负 — 整备 3→0 开波、首怪 tick 精确、提前开波 +10 分不加金币、潮王漏怪直接 gameover
+  PASS B8    3 确定性：同 seed 同操作同状态 — 两页面同 seed 同操作 200 tick 快照逐字段相等；restart 重放相等
+  PASS B9    2 best 持久化 — 击杀后 best=106 写入 localStorage；loadScenario 不降 best；刷新后 HUD 恢复 000106
+  PASS B10   4 参考打法可通关（提前开波 / 等待） — 参考打法：victory/lives=16/kills=64/leaked=3/score=993/tick=876；等待整备 933 分；VICTORY 遮罩正确
+  PASS B11   7 独立 oracle 逐 tick 对拍 — 18 场景 / 602 tick 全字段对拍一致；参考打法终局对拍一致（13 步）
+  PASS B12   2 空守必败 / 只守低潮必败 — 空守：第 3 波 gameover（20 漏怪、0 击杀）；只守礁道：第 6 波失败（17 漏怪、45 击杀）
+  PASS C1    3 HUD 文本与遮罩四态 — HUD 9 项格式正确；READY/PAUSED/DEFEAT/VICTORY 四态标题与详情正确；running 遮罩隐藏
+  PASS C2    3 按钮 / 键盘 / 点击交互 — 按钮文案/禁用态/点击；1-4/U/X/T/Space/P/R/Esc；点塔建造/选塔/点空地取消 全部正确
+  PASS C3    3 塔栏 / 信息面板 / 策略禁用 / 满级 — 未选择/建造预览/选中塔三态；霜塔策略禁用；Lv.3 已满级；策略按钮轮转
+  PASS C4    2 toast 与音效开关 — 提前开波/清波/自动开波 toast 文案与显隐正确；音效开关 aria-pressed/文案/localStorage/刷新恢复正确
+  PASS D1    2 桌面 1280×720 布局 — 1280×720 无横/纵溢出；29 项可见；棋盘 878×494；侧栏在视口内
+  PASS D2    3 移动端 390×844 布局与点按建造 — 390×844 无横向溢出；棋盘宽 364px；点开始/塔键/塔位建造成功（gold=200）
+  PASS D3    2 tokens 生效 — 11 个颜色 token + 字体 + 880/300 布局变量计算值与 design/tokens.json 一致
+  PASS D4    2 文本对比度 WCAG AA — 对比度 正文/ink=17.2 muted/ink2=7.8 amber/ink=10.8 coral/ink=6.3 foam/ink=14.9 sand/ink2=8.8（均 ≥ 阈值）
+  PASS D5    3 零外部资源 / 零第三方素材 — 资源 7 个全部同源；无外部 URL / 图片 / 音频 / 字体文件
+  PASS E1    4 画布配色：背景 / 路径 / 潮汐台 — 背景 (206.7, 0.77, 0.14)；低潮沙 (39.5, 0.44, 0.68) / 青 (184.5, 0.5, 0.52)；高潮青 (175.1, 0.39, 0.86) / 沙暗 (46.2, 0.3, 0.34)；潮汐台 暗 (205.0, 0.71, 0.13) → 青 (189.2, 0.76, 0.47)
+  PASS E2    3 塔与敌人配色 — 塔心 4 色 + 敌人 5 色 hue/S/V 全部命中阈值
+  PASS E3    2 淹没塔变暗 — 轰炉 1.0→0.68；链雷 1.0→0.79（V 明显下降）
+  PASS E4    2 选中射程环 — 选中弩炮后差分 60566 像素；r=150 射程环带 4273 像素、塔心 26px 内 1574 像素
+  PASS E5    3 参考图可复现 — ref-02/ref-03 画布区域逐像素一致；HUD 抖动 10/10 像素（≤200，通道差 ≤4）
+  PASS S1    6 来源授权 / 去重 / 题目完整性 — 来源/授权覆盖训练+评测+改写；MIT + CC BY 4.0；identify 指纹 64 hex；与既有交付内容文件 0 个相同

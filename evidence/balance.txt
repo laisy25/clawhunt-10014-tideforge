@@ -1,0 +1,34 @@
+TIDEFORGE balance self-check — scripted plans through the engine (no browser) (ClawHunt #10014)
+command : cd solution && node tools/balance_sim.mjs --verbose
+at      : 2026-12-22T04:13:23Z
+-------------------------------------------------------------------------------
+[good] W1 clear @tick 91 lives=20 gold=60 leaked=0
+  [good] W2 clear @tick 213 lives=20 gold=59 leaked=0
+  [good] W3 clear @tick 397 lives=18 gold=103 leaked=1
+  [good] W4 clear @tick 543 lives=18 gold=81 leaked=1
+  [good] W5 clear @tick 706 lives=18 gold=103 leaked=1
+  [good] status=victory wave=6/6 lives=16 gold=118 score=993 kills=64 leaked=3 tick=876 plan=13/21
+    towers: 0:boltL2 1:boltL2 9:boltL1 11:arcL1 12:frostL1 13:arcL2 18:boltL2 19:mortarL2
+  [good-wait] W1 clear @tick 151 lives=20 gold=60 leaked=0
+  [good-wait] W2 clear @tick 313 lives=20 gold=59 leaked=0
+  [good-wait] W3 clear @tick 537 lives=18 gold=103 leaked=1
+  [good-wait] W4 clear @tick 723 lives=18 gold=81 leaked=1
+  [good-wait] W5 clear @tick 926 lives=18 gold=103 leaked=1
+  [good-wait] status=victory wave=6/6 lives=16 gold=118 score=933 kills=64 leaked=3 tick=1136 plan=13/21
+    towers: 0:boltL2 1:boltL2 9:boltL1 11:arcL1 12:frostL1 13:arcL2 18:boltL2 19:mortarL2
+  [low-only] W1 clear @tick 91 lives=20 gold=60 leaked=0
+  [low-only] W2 clear @tick 227 lives=13 gold=104 leaked=7
+  [low-only] W3 clear @tick 351 lives=13 gold=132 leaked=7
+  [low-only] W4 clear @tick 508 lives=2 gold=43 leaked=15
+  [low-only] W5 clear @tick 632 lives=2 gold=60 leaked=15
+  [low-only] status=gameover wave=6/6 lives=0 gold=30 score=585 kills=45 leaked=17 tick=751 plan=10/18
+    towers: 0:boltL1 1:boltL1 3:boltL1 4:frostL1 5:mortarL2 6:mortarL1 7:arcL2 8:boltL1
+  [idle] W1 clear @tick 212 lives=12 gold=290 leaked=8
+  [idle] W2 clear @tick 388 lives=3 gold=320 leaked=17
+  [idle] status=gameover wave=3/6 lives=0 gold=320 score=60 kills=0 leaked=20 tick=548 plan=0/0
+    towers: 
+GOOD mixed  : {"status":"victory","wave":6,"lives":16,"gold":118,"score":993,"kills":64,"leaked":3,"tick":876,"plan":"13/21"}
+GOOD wait   : {"status":"victory","wave":6,"lives":16,"gold":118,"score":933,"kills":64,"leaked":3,"tick":1136,"plan":"13/21"}
+LOW-ONLY    : {"status":"gameover","wave":6,"lives":0,"gold":30,"score":585,"kills":45,"leaked":17,"tick":751,"plan":"10/18"}
+IDLE        : {"status":"gameover","wave":3,"lives":0,"gold":320,"score":60,"kills":0,"leaked":20,"tick":548,"plan":"0/0"}
+BALANCE OK: mixed plan wins (early-call and wait), low-only loses to high tide, idle loses.

@@ -1,0 +1,291 @@
+{
+  "task": 10014,
+  "at": "2026-12-22T04:15:28Z",
+  "mutants": 12,
+  "caught": 13,
+  "all_ok": true,
+  "records": [
+    {
+      "id": "m_armor",
+      "desc": "护甲不生效（raw 直接扣血）",
+      "file": "src/engine.js",
+      "expect": [
+        "B5"
+      ],
+      "failed": [
+        "B2",
+        "B5",
+        "B6",
+        "B10",
+        "B11",
+        "B12",
+        "E5"
+      ],
+      "status": "gate_failed",
+      "score": 71,
+      "gate_failed": [
+        "B2",
+        "B5",
+        "B11"
+      ],
+      "caught": true,
+      "ok": true,
+      "seconds": 20.0
+    },
+    {
+      "id": "m_no_crit",
+      "desc": "弩炮永不暴击",
+      "file": "src/engine.js",
+      "expect": [
+        "B5"
+      ],
+      "failed": [
+        "B5",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "status": "gate_failed",
+      "score": 82,
+      "gate_failed": [
+        "B5",
+        "B11"
+      ],
+      "caught": true,
+      "ok": true,
+      "seconds": 23.1
+    },
+    {
+      "id": "m_no_slow",
+      "desc": "霜塔不再施加减速（slowPct 恒 0，位移与快照均偏离）",
+      "file": "src/engine.js",
+      "expect": [
+        "B5",
+        "B11"
+      ],
+      "failed": [
+        "B5",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "status": "gate_failed",
+      "score": 82,
+      "gate_failed": [
+        "B5",
+        "B11"
+      ],
+      "caught": true,
+      "ok": true,
+      "seconds": 23.6
+    },
+    {
+      "id": "m_policy_fixed",
+      "desc": "目标策略退化为 always-first",
+      "file": "src/engine.js",
+      "expect": [
+        "B4"
+      ],
+      "failed": [
+        "B4",
+        "B6",
+        "B10",
+        "B11",
+        "E5"
+      ],
+      "status": "gate_failed",
+      "score": 80,
+      "gate_failed": [
+        "B11"
+      ],
+      "caught": true,
+      "ok": true,
+      "seconds": 23.2
+    },
+    {
+      "id": "m_tide_static",
+      "desc": "清波后不切下一波潮汐",
+      "file": "src/engine.js",
+      "expect": [
+        "B2",
+        "B11"
+      ],
+      "failed": [
+        "B2",
+        "B11"
+      ],
+      "status": "gate_failed",
+      "score": 88,
+      "gate_failed": [
+        "B2",
+        "B11"
+      ],
+      "caught": true,
+      "ok": true,
+      "seconds": 27.2
+    },
+    {
+      "id": "m_submerged_fires",
+      "desc": "淹没塔仍开火（冷却也继续衰减）",
+      "file": "src/engine.js",
+      "expect": [
+        "B2",
+        "B11"
+      ],
+      "failed": [
+        "B2",
+        "B11",
+        "E5"
+      ],
+      "status": "gate_failed",
+      "score": 85,
+      "gate_failed": [
+        "B2",
+        "B11"
+      ],
+      "caught": true,
+      "ok": true,
+      "seconds": 25.3
+    },
+    {
+      "id": "m_build_anywhere",
+      "desc": "高潮时仍可在潮汐台建造",
+      "file": "src/engine.js",
+      "expect": [
+        "B2"
+      ],
+      "failed": [
+        "B2",
+        "B11"
+      ],
+      "status": "gate_failed",
+      "score": 88,
+      "gate_failed": [
+        "B2",
+        "B11"
+      ],
+      "caught": true,
+      "ok": true,
+      "seconds": 27.9
+    },
+    {
+      "id": "m_early_call_gold",
+      "desc": "提前开波奖励发成金币而不是分数",
+      "file": "src/engine.js",
+      "expect": [
+        "B7",
+        "B11"
+      ],
+      "failed": [
+        "B1",
+        "B7",
+        "B10",
+        "B11",
+        "B12",
+        "C2"
+      ],
+      "status": "gate_failed",
+      "score": 76,
+      "gate_failed": [
+        "B11"
+      ],
+      "caught": true,
+      "ok": true,
+      "seconds": 23.1
+    },
+    {
+      "id": "m_sell_refund",
+      "desc": "出售只返还 50%（应为 70%）",
+      "file": "src/engine.js",
+      "expect": [
+        "B3"
+      ],
+      "failed": [
+        "B3",
+        "B11",
+        "C2"
+      ],
+      "status": "gate_failed",
+      "score": 86,
+      "gate_failed": [
+        "B11"
+      ],
+      "caught": true,
+      "ok": true,
+      "seconds": 26.9
+    },
+    {
+      "id": "m_wave_bonus",
+      "desc": "清波不加金币",
+      "file": "src/engine.js",
+      "expect": [
+        "B2",
+        "B11"
+      ],
+      "failed": [
+        "B1",
+        "B2",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "status": "gate_failed",
+      "score": 78,
+      "gate_failed": [
+        "B2",
+        "B11"
+      ],
+      "caught": true,
+      "ok": true,
+      "seconds": 28.1
+    },
+    {
+      "id": "m_boss_leak",
+      "desc": "潮王漏怪只扣 1 核心（应为 20，直接输）",
+      "file": "data/game.json",
+      "expect": [
+        "B7",
+        "B11"
+      ],
+      "failed": [
+        "B7",
+        "B11"
+      ],
+      "status": "gate_failed",
+      "score": 89,
+      "gate_failed": [
+        "B11"
+      ],
+      "caught": true,
+      "ok": true,
+      "seconds": 29.7
+    },
+    {
+      "id": "m_hud_gold",
+      "desc": "HUD 金币写死 260、不随状态刷新",
+      "file": "src/main.js",
+      "expect": [
+        "C1"
+      ],
+      "failed": [
+        "B1",
+        "C1",
+        "E5"
+      ],
+      "status": "partial",
+      "score": 90,
+      "gate_failed": [],
+      "caught": true,
+      "ok": true,
+      "seconds": 30.7
+    },
+    {
+      "id": "empty_submission",
+      "desc": "空提交（无 index.html）",
+      "ok": true,
+      "returncode": 2,
+      "caught": true,
+      "status": "rejected"
+    }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "version": "1.0",
+  "title": "TIDEFORGE",
+  "subtitle": "潮铸防线",
+  "grid": {
+    "cols": 16,
+    "rows": 9,
+    "tile": 60
+  },
+  "defaultSeed": 20261222,
+  "map": {
+    "core": [
+      15,
+      4
+    ],
+    "spawn": {
+      "low": [
+        0,
+        1
+      ],
+      "high": [
+        0,
+        7
+      ]
+    },
+    "paths": {
+      "low": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          15,
+          4
+        ]
+      ],
+      "high": [
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          15,
+          4
+        ]
+      ]
+    },
+    "plots": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        10,
+        7
+      ]
+    ],
+    "tidePlots": [
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "rules": {
+    "startGold": 260,
+    "startLives": 20,
+    "initialPrepTicks": 60,
+    "waveGapTicks": 40,
+    "waveClearBonus": 30,
+    "sellRefundPct": 70,
+    "victoryLifeBonus": 10,
+    "tickMs": 100,
+    "earlyCallScore": 10
+  },
+  "towerOrder": [
+    "bolt",
+    "frost",
+    "mortar",
+    "arc"
+  ],
+  "towers": {
+    "bolt": {
+      "name": "弩炮",
+      "nameEn": "BOLT",
+      "role": "单体速射",
+      "targeting": "single",
+      "defaultPolicy": "first",
+      "critChance": 0.2,
+      "critMult": 2,
+      "levels": [
+        {
+          "cost": 60,
+          "range": 150,
+          "damage": 22,
+          "cooldownTicks": 6
+        },
+        {
+          "cost": 50,
+          "range": 165,
+          "damage": 36,
+          "cooldownTicks": 6
+        },
+        {
+          "cost": 80,
+          "range": 180,
+          "damage": 54,
+          "cooldownTicks": 5
+        }
+      ]
+    },
+    "frost": {
+      "name": "霜塔",
+      "nameEn": "FROST",
+      "role": "范围减速",
+      "targeting": "pulse",
+      "defaultPolicy": "first",
+      "levels": [
+        {
+          "cost": 70,
+          "range": 130,
+          "damage": 6,
+          "cooldownTicks": 20,
+          "slowPct": 40,
+          "slowTicks": 24
+        },
+        {
+          "cost": 60,
+          "range": 140,
+          "damage": 10,
+          "cooldownTicks": 20,
+          "slowPct": 50,
+          "slowTicks": 28
+        },
+        {
+          "cost": 90,
+          "range": 155,
+          "damage": 16,
+          "cooldownTicks": 18,
+          "slowPct": 55,
+          "slowTicks": 32
+        }
+      ]
+    },
+    "mortar": {
+      "name": "轰炉",
+      "nameEn": "MORTAR",
+      "role": "范围溅射",
+      "targeting": "splash",
+      "defaultPolicy": "strongest",
+      "levels": [
+        {
+          "cost": 90,
+          "range": 180,
+          "damage": 40,
+          "cooldownTicks": 24,
+          "splashRadius": 70
+        },
+        {
+          "cost": 80,
+          "range": 190,
+          "damage": 62,
+          "cooldownTicks": 24,
+          "splashRadius": 80
+        },
+        {
+          "cost": 110,
+          "range": 200,
+          "damage": 90,
+          "cooldownTicks": 22,
+          "splashRadius": 90
+        }
+      ]
+    },
+    "arc": {
+      "name": "链雷",
+      "nameEn": "ARC",
+      "role": "连锁闪电",
+      "targeting": "chain",
+      "defaultPolicy": "first",
+      "chainFalloff": 0.6,
+      "levels": [
+        {
+          "cost": 100,
+          "range": 150,
+          "damage": 30,
+          "cooldownTicks": 14,
+          "chainCount": 3,
+          "chainRange": 90
+        },
+        {
+          "cost": 85,
+          "range": 160,
+          "damage": 42,
+          "cooldownTicks": 14,
+          "chainCount": 4,
+          "chainRange": 95
+        },
+        {
+          "cost": 120,
+          "range": 170,
+          "damage": 58,
+          "cooldownTicks": 12,
+          "chainCount": 5,
+          "chainRange": 100
+        }
+      ]
+    }
+  },
+  "enemies": {
+    "crawler": {
+      "name": "蚀潮爬虫",
+      "nameEn": "CRAWLER",
+      "hp": 60,
+      "speed": 22,
+      "armor": 0,
+      "bounty": 6,
+      "leak": 1,
+      "slowImmune": false,
+      "radius": 11,
+      "color": "#FF5C6C"
+    },
+    "runner": {
+      "name": "疾潮游鱼",
+      "nameEn": "RUNNER",
+      "hp": 40,
+      "speed": 34,
+      "armor": 0,
+      "bounty": 7,
+      "leak": 1,
+      "slowImmune": false,
+      "radius": 10,
+      "color": "#FFD166"
+    },
+    "brute": {
+      "name": "甲壳兽",
+      "nameEn": "BRUTE",
+      "hp": 170,
+      "speed": 15,
+      "armor": 6,
+      "bounty": 14,
+      "leak": 2,
+      "slowImmune": false,
+      "radius": 14,
+      "color": "#C98A4B"
+    },
+    "shell": {
+      "name": "铁壳蟹",
+      "nameEn": "SHELLBACK",
+      "hp": 110,
+      "speed": 18,
+      "armor": 10,
+      "bounty": 12,
+      "leak": 2,
+      "slowImmune": false,
+      "radius": 13,
+      "color": "#9BB7D4"
+    },
+    "wisp": {
+      "name": "幽潮水母",
+      "nameEn": "WISP",
+      "hp": 80,
+      "speed": 26,
+      "armor": 2,
+      "bounty": 10,
+      "leak": 1,
+      "slowImmune": true,
+      "radius": 11,
+      "color": "#FF9BD2"
+    },
+    "boss": {
+      "name": "潮王",
+      "nameEn": "TIDE LORD",
+      "hp": 500,
+      "speed": 8,
+      "armor": 6,
+      "bounty": 80,
+      "leak": 20,
+      "slowImmune": true,
+      "radius": 22,
+      "color": "#FF3D6E"
+    }
+  },
+  "waves": [
+    {
+      "id": 1,
+      "tide": "low",
+      "hpMult": 1.0,
+      "groups": [
+        {
+          "enemy": "crawler",
+          "count": 6,
+          "intervalTicks": 14,
+          "delayTicks": 0
+        },
+        {
+          "enemy": "runner",
+          "count": 2,
+          "intervalTicks": 12,
+          "delayTicks": 70
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tide": "high",
+      "hpMult": 1.0,
+      "groups": [
+        {
+          "enemy": "runner",
+          "count": 5,
+          "intervalTicks": 10,
+          "delayTicks": 0
+        },
+        {
+          "enemy": "crawler",
+          "count": 4,
+          "intervalTicks": 12,
+          "delayTicks": 40
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tide": "low",
+      "hpMult": 1.0,
+      "groups": [
+        {
+          "enemy": "brute",
+          "count": 3,
+          "intervalTicks": 30,
+          "delayTicks": 0
+        },
+        {
+          "enemy": "crawler",
+          "count": 6,
+          "intervalTicks": 10,
+          "delayTicks": 20
+        },
+        {
+          "enemy": "wisp",
+          "count": 2,
+          "intervalTicks": 20,
+          "delayTicks": 80
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tide": "high",
+      "hpMult": 1.05,
+      "groups": [
+        {
+          "enemy": "runner",
+          "count": 6,
+          "intervalTicks": 8,
+          "delayTicks": 0
+        },
+        {
+          "enemy": "shell",
+          "count": 3,
+          "intervalTicks": 22,
+          "delayTicks": 30
+        },
+        {
+          "enemy": "wisp",
+          "count": 3,
+          "intervalTicks": 18,
+          "delayTicks": 70
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tide": "low",
+      "hpMult": 1.1,
+      "groups": [
+        {
+          "enemy": "brute",
+          "count": 4,
+          "intervalTicks": 24,
+          "delayTicks": 0
+        },
+        {
+          "enemy": "shell",
+          "count": 3,
+          "intervalTicks": 24,
+          "delayTicks": 40
+        },
+        {
+          "enemy": "runner",
+          "count": 5,
+          "intervalTicks": 10,
+          "delayTicks": 80
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tide": "high",
+      "hpMult": 1.15,
+      "groups": [
+        {
+          "enemy": "boss",
+          "count": 1,
+          "intervalTicks": 1,
+          "delayTicks": 0
+        },
+        {
+          "enemy": "crawler",
+          "count": 6,
+          "intervalTicks": 12,
+          "delayTicks": 30
+        },
+        {
+          "enemy": "runner",
+          "count": 5,
+          "intervalTicks": 10,
+          "delayTicks": 80
+        },
+        {
+          "enemy": "wisp",
+          "count": 3,
+          "intervalTicks": 16,
+          "delayTicks": 110
+        }
+      ]
+    }
+  ]
+}

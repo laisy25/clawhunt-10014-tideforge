@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>TIDEFORGE · 潮铸防线</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" data-testid="app">
+  <header class="hud" data-testid="hud">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <strong>TIDEFORGE</strong>
+        <span>潮铸防线</span>
+      </div>
+    </div>
+
+    <div class="hud-stats" role="group" aria-label="战况">
+      <div class="stat stat-wave"><span class="stat-label">WAVE</span><b data-testid="hud-wave">1/6</b></div>
+      <div class="stat stat-tide"><span class="stat-label">TIDE</span><b class="tide-badge tide-low" data-testid="hud-tide" data-tide="low">低潮</b></div>
+      <div class="stat stat-prep"><span class="stat-label">PREP</span><b data-testid="hud-prep" data-value="60">准备 60</b></div>
+      <div class="stat stat-gold"><span class="stat-label">GOLD</span><b data-testid="hud-gold">260</b></div>
+      <div class="stat stat-lives"><span class="stat-label">CORE</span><b data-testid="hud-lives">20</b></div>
+      <div class="stat"><span class="stat-label">SCORE</span><b data-testid="hud-score">000000</b></div>
+      <div class="stat"><span class="stat-label">BEST</span><b data-testid="hud-best">000000</b></div>
+      <div class="stat stat-kills"><span class="stat-label">KILLS</span><b data-testid="hud-kills">0</b></div>
+      <div class="stat stat-seed"><span class="stat-label">SEED</span><b data-testid="hud-seed">20261222</b></div>
+    </div>
+
+    <div class="hud-actions">
+      <button type="button" class="btn btn-primary" data-testid="btn-start">开始</button>
+      <button type="button" class="btn" data-testid="btn-pause">暂停</button>
+      <button type="button" class="btn btn-call" data-testid="btn-call">提前开波 +10 分</button>
+      <button type="button" class="btn" data-testid="btn-restart">重开</button>
+      <button type="button" class="btn btn-ghost" data-testid="btn-sound" aria-pressed="true">音效 开</button>
+    </div>
+  </header>
+
+  <main class="stage" data-testid="stage">
+    <section class="board-wrap">
+      <canvas id="board" class="board" data-testid="board" width="960" height="540" aria-label="TIDEFORGE 战场：16×9 潮汐塔防棋盘"></canvas>
+      <div class="overlay" data-testid="overlay" data-status="idle">
+        <div class="overlay-card">
+          <p class="overlay-kicker">TIDEFORGE · 潮铸防线</p>
+          <h1 class="overlay-title" data-testid="overlay-title">READY</h1>
+          <p class="overlay-detail" data-testid="overlay-detail">潮铸炉心等待守护 · 共 6 波潮汐来袭 · 按「开始」或空格布防</p>
+          <p class="overlay-hint">空格 开始 / 提前开波 · P 暂停 · R 重开 · 1–4 选塔 · U 升级 · X 出售 · T 切目标</p>
+        </div>
+      </div>
+      <div class="toast" data-testid="toast" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <aside class="sidebar" data-testid="sidebar">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>潮铸工坊</h2>
+          <span>FORGE</span>
+        </div>
+        <div class="tower-bar" data-testid="tower-bar" role="group" aria-label="选择要建造的塔">
+          <button type="button" class="tower-btn" data-testid="tower-btn-bolt" data-type="bolt" aria-pressed="false" title="弩炮 · 单体速射">
+            <span class="tb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h15M12 5l7 7-7 7M5 9l4 3-4 3"/></svg></span>
+            <span class="tb-name">弩炮</span>
+            <span class="tb-cost">$60</span>
+            <kbd>1</kbd>
+          </button>
+          <button type="button" class="tower-btn" data-testid="tower-btn-frost" data-type="frost" aria-pressed="false" title="霜塔 · 范围减速">
+            <span class="tb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 6l-2.5-2M12 6l2.5-2M12 18l-2.5 2M12 18l2.5 2"/></svg></span>
+            <span class="tb-name">霜塔</span>
+            <span class="tb-cost">$70</span>
+            <kbd>2</kbd>
+          </button>
+          <button type="button" class="tower-btn" data-testid="tower-btn-mortar" data-type="mortar" aria-pressed="false" title="轰炉 · 范围溅射">
+            <span class="tb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="6"/><path d="M12 3v4M5 5.5l2.6 2.6M19 5.5l-2.6 2.6M2.5 13h2M19.5 13h2"/></svg></span>
+            <span class="tb-name">轰炉</span>
+            <span class="tb-cost">$90</span>
+            <kbd>3</kbd>
+          </button>
+          <button type="button" class="tower-btn" data-testid="tower-btn-arc" data-type="arc" aria-pressed="false" title="链雷 · 连锁闪电">
+            <span class="tb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 8-11h-6z" fill="currentColor" stroke="none"/></svg></span>
+            <span class="tb-name">链雷</span>
+            <span class="tb-cost">$100</span>
+            <kbd>4</kbd>
+          </button>
+        </div>
+
+        <div class="tower-info" data-testid="tower-info">
+          <div class="ti-head">
+            <b data-testid="tower-info-name">未选择</b>
+            <span data-testid="tower-info-level">—</span>
+          </div>
+          <p class="ti-stats" data-testid="tower-info-stats">点击塔位建造；点击已有塔可查看、升级、出售或切换目标策略。</p>
+          <div class="ti-actions">
+            <button type="button" class="btn btn-small" data-testid="btn-upgrade" disabled>升级</button>
+            <button type="button" class="btn btn-small" data-testid="btn-sell" disabled>出售</button>
+            <button type="button" class="btn btn-small" data-testid="btn-policy" disabled>目标: 最前</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel legend" data-testid="legend">
+        <div class="panel-head">
+          <h2>潮汐图鉴</h2>
+          <span>CODEX</span>
+        </div>
+        <ul class="legend-list">
+          <li><i class="dot dot-low"></i><span><b>低潮 · 礁道</b>：敌人走 30 格长路；潮汐台可建造。</span></li>
+          <li><i class="dot dot-high"></i><span><b>高潮 · 海道</b>：敌人走 22 格短路；潮汐台被淹没（不可建、停火）。</span></li>
+          <li><i class="dot dot-enemy"></i><span><b>敌人</b>：爬虫 / 游鱼（快）/ 甲壳兽（甲 6）/ 铁壳蟹（甲 10）/ 水母（免疫减速）/ 潮王（Boss）。</span></li>
+          <li><i class="dot dot-armor"></i><span><b>护甲</b>：每次受击先扣护甲，最低 1 点；高护甲目标用轰炉 / 链雷更划算。</span></li>
+          <li><i class="dot dot-tower"></i><span><b>目标策略</b>：最前 / 最后 / 最强 / 最弱；霜塔为范围脉冲，不适用策略。</span></li>
+          <li><i class="dot dot-key"></i><span><b>操作</b>：点击塔位建造；1–4 选塔，U 升级，X 出售，T 切目标，空格 开始/催波，P 暂停，R 重开。</span></li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span>TIDEFORGE v1.0 · 原创 Visual Coding 参考成品</span>
+    <span>零构建 · 零外网 · 零第三方素材 · 数据驱动 <code>data/game.json</code></span>
+  </footer>
+</div>
+
+<script src="src/engine.js"></script>
+<script src="src/sound.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
